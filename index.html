@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Devraj ❤️ Niru</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<style>
+:root { --glass: rgba(0,0,0,0.35); }
+* { box-sizing: border-box; margin:0; padding:0; }
+
+html, body {
+  height: 100svh;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Arial, sans-serif;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  position: relative;
+}
+
+/* Full-screen blurred background image */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("devniru.jpg") center/cover no-repeat;
+  filter: blur(10px);
+  z-index: -1;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 420px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100svh;
+}
+
+.card {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: var(--glass);
+  border-radius: 28px;
+  padding: 30px 22px 34px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  text-align: center;
+  position: relative;
+  width: 100%;
+  max-height: 90svh;
+  overflow: hidden;
+  animation: fadeInCard 1s forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@keyframes fadeInCard {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: clamp(30px, 6.5vw, 38px);
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+.love-text {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 16px 0;
+  min-height: 100px;
+  transition: opacity 0.8s ease;
+  opacity: 1;
+}
+
+.cta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 10px;
+  opacity: 0;
+  animation: fadeInBtn 1.5s forwards 1s;
+}
+
+@keyframes fadeInBtn {
+  to { opacity: 1; }
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 16px;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(0,0,0,.35);
+  transition: transform .15s ease;
+}
+
+.btn:active {
+  transform: scale(.97);
+}
+
+.yes {
+  background: linear-gradient(135deg, #2bff88, #00e676);
+  color: #0b2a1a;
+}
+
+.no {
+  background: linear-gradient(135deg, #ff6b6b, #ff5252);
+  color: white;
+  position: absolute;
+}
+
+.slideshow {
+  display: none;
+  width: 100%;
+  height: 60vw; /* responsive height */
+  max-height: 280px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 16px;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* show full image */
+  object-position: center;
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.footer {
+  margin-top: 16px;
+  font-size: 12px;
+  opacity: .9;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>Devraj ❤️ Niru</h1>
+    <div class="subtitle">Will you be my Valentine?</div>
+
+    <div id="loveText" class="love-text"></div>
+
+    <div class="cta">
+      <button class="btn yes" id="yesBtn">Yes 💖</button>
+      <button class="btn no" id="noBtn">No 😢</button>
+    </div>
+
+    <div class="slideshow" id="slideshow">
+      <img src="mem 2.jpeg" class="slide active">
+      <img src="mem 1.jpeg" class="slide ">
+      <img src="mem 8.jpeg" class="slide">
+      <img src="mem 3.jpg" class="slide">
+       <img src="mem 4.jpeg" class="slide">
+       <img src="mem 5.jpeg" class="slide">
+       <img src="mem 6.jpg" class="slide">
+       <img src="mem 7.jpeg" class="slide">
+       <img src="mem 9.jpeg" class="slide">
+       <img src="mem 10.jpeg" class="slide">
+       <img src="mem 11.jpeg" class="slide">
+    </div>
+
+    <div class="footer">Forever yours, Devraj 💌</div>
+  </div>
+</div>
+
+<script>
+// Messages
+const messages = [
+  "My love, every day with you feels like a blessing 💫",
+  "You’re my best friend, my peace, my home 🏡",
+  "My love ❤️",
+  "Every day starts and ends with thoughts of you 🌙",
+  "Even though we are far apart right now…",
+  "I am here in Australia 🇦🇺",
+  "And you are there in Nepal 🇳🇵",
+  "The distance hurts sometimes 💔",
+  "I miss you more than words can ever say",
+  "But my heart never feels far from you 🤍",
+  "Because love like ours knows no distance 💫",
+  "Very soon… we will be together again 🫶",
+  "We will live together, laugh together, and grow together 🌸",
+  "We will move forward hand in hand 🤝",
+  "And build a happy life full of love and respect 🏡💖",
+  "No matter what happens, I choose you",
+  "Today, tomorrow, and always ❤️",
+  "I love you endlessly… and I miss you so much 🤍"
+];
+
+let msgIndex = 0;
+
+function showNextMessage() {
+  const box = document.getElementById("loveText");
+  if (msgIndex >= messages.length) return;
+
+  box.style.opacity = 0;
+  setTimeout(() => {
+    box.innerHTML = messages[msgIndex];
+    msgIndex++;
+    box.style.opacity = 1;
+  }, 800);
+
+  setTimeout(showNextMessage, 2500);
+}
+
+showNextMessage();
+
+// Buttons and slideshow
+let slideshowStarted = false;
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const slideshow = document.getElementById("slideshow");
+const card = document.querySelector(".card");
+
+// Move No button inside card
+function moveNoButton() {
+  const padding = 10;
+  const cardRect = card.getBoundingClientRect();
+  const maxX = cardRect.width - noBtn.offsetWidth - padding;
+  const maxY = cardRect.height - noBtn.offsetHeight - padding;
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+  noBtn.style.position = "absolute";
+}
+
+// No button moves when hovered/touched/clicked
+noBtn.addEventListener("mouseenter", moveNoButton);
+noBtn.addEventListener("touchstart", moveNoButton);
+noBtn.addEventListener("click", moveNoButton);
+window.addEventListener('resize', moveNoButton);
+window.addEventListener('load', moveNoButton);
+
+// Yes button clicked
+yesBtn.addEventListener("click", () => {
+  if (slideshowStarted) return;
+  slideshowStarted = true;
+
+  // Hide No button
+  noBtn.style.display = "none";
+
+  // Show slideshow
+  slideshow.style.display = "block";
+  startSlideshow();
+
+  setTimeout(() => {
+    document.querySelector(".footer").innerText =
+      "One day closer to forever 💞 — Devraj";
+  }, 12000);
+});
+
+// Slideshow function
+function startSlideshow() {
+  const slides = document.querySelectorAll(".slide");
+  let current = 0;
+  setInterval(() => {
+    slides[current].classList.remove("active");
+    current = (current + 1) % slides.length;
+    slides[current].classList.add("active");
+  }, 6000);
+}
+</script>
+</body>
+</html>
